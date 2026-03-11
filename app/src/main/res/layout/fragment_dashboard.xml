@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:padding="16dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+
+            <!-- Greeting -->
+            <TextView android:id="@+id/tvGreeting"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="22sp" android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+            <TextView android:id="@+id/tvDate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="14sp" android:layout_marginBottom="8dp"/>
+
+            <!-- Quote card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" app:cardCornerRadius="12dp">
+                <TextView android:id="@+id/tvQuote"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="16dp" android:textStyle="italic" android:textSize="14sp"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Today's study time -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="?attr/colorPrimaryContainer">
+                <LinearLayout android:orientation="horizontal" android:padding="16dp"
+                    android:gravity="center_vertical"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="🎯 Today's Focus"
+                        android:textSize="16sp" android:textStyle="bold"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                    <TextView android:id="@+id/tvTodayMinutes"
+                        android:textSize="24sp" android:textStyle="bold"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Streak + Points row -->
+            <LinearLayout android:orientation="horizontal" android:layout_marginBottom="16dp"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:orientation="vertical" android:padding="16dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:text="🔥 Streak"
+                            android:textSize="14sp"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/tvStreak"
+                            android:textSize="28sp" android:textStyle="bold"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:orientation="vertical" android:padding="16dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:text="⭐ Points"
+                            android:textSize="14sp"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/tvPoints"
+                            android:textSize="28sp" android:textStyle="bold"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Quick Actions -->
+            <TextView android:text="Quick Actions" android:textSize="18sp"
+                android:textStyle="bold" android:layout_marginBottom="8dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <LinearLayout android:orientation="horizontal" android:layout_marginBottom="16dp"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStartFocus"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="8dp"
+                    android:text="▶ Focus"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReviewCards"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="8dp"
+                    android:text="🃏 Review"/>
+            </LinearLayout>
+
+            <!-- Cards due -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" app:cardCornerRadius="12dp">
+                <LinearLayout android:orientation="horizontal" android:padding="16dp"
+                    android:gravity="center_vertical"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="🃏 Cards Due Today"
+                        android:textSize="16sp"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                    <TextView android:id="@+id/tvCardsDue"
+                        android:textSize="22sp" android:textStyle="bold"
+                        android:textColor="?attr/colorPrimary"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

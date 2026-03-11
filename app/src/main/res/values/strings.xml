@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BarakahFocus</string>
+    <string name="focus_mode_service_label">BarakahFocus – Focus Mode</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_timer">Timer</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_cards">Cards</string>
+    <string name="nav_notes">Notes</string>
+</resources>

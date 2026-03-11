@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:padding="24dp"
+        android:gravity="center_horizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <TextView android:id="@+id/tvSessionType"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="18sp" android:textStyle="bold"
+            android:layout_marginBottom="8dp" android:text="Focus Session"/>
+
+        <!-- Timer Arc View -->
+        <com.study.barakahfocus.utils.TimerArcView
+            android:id="@+id/timerArcView"
+            android:layout_width="240dp" android:layout_height="240dp"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView android:id="@+id/tvTimerDisplay"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="56sp" android:fontFamily="monospace"
+            android:layout_marginBottom="16dp" android:text="25:00"/>
+
+        <!-- Session dots -->
+        <LinearLayout android:id="@+id/sessionDotsLayout"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <!-- Controls -->
+        <LinearLayout android:orientation="horizontal"
+            android:layout_marginBottom="16dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartPause"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp" android:text="Start"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReset"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp" android:text="Reset"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkip"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Skip"/>
+        </LinearLayout>
+
+        <!-- Sound selector -->
+        <TextView android:text="Session End Sound" android:textSize="14sp"
+            android:layout_marginBottom="4dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/spinnerSound"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Today summary card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp">
+            <LinearLayout android:orientation="vertical" android:padding="16dp"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="Today's Summary" android:textSize="16sp"
+                    android:textStyle="bold" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tvTodaySummary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0 sessions · 0 min"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>
